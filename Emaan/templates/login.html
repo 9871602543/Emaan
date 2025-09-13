@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messenger- Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #800020, #A0002A, #600018);
+            background-size: 400% 400%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: gradientShift 8s ease-in-out infinite;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+        
+        .login-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(128, 0, 32, 0.3);
+            text-align: center;
+            min-width: 320px;
+            animation: slideInUp 0.8s ease-out;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: bounce 2s ease-in-out infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+        
+        h1 {
+            color: #800020;
+            margin-bottom: 2rem;
+            animation: fadeInDown 1s ease-out 0.3s both;
+            text-shadow: 2px 2px 4px rgba(128, 0, 32, 0.1);
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .user-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .user-btn {
+            padding: 15px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            color: white;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .user-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s;
+        }
+        
+        .user-btn:hover::before {
+            left: 100%;
+        }
+        
+        .user-btn.emaan {
+            background: linear-gradient(135deg, #800020, #A0002A, #600018);
+            box-shadow: 0 4px 15px rgba(128, 0, 32, 0.3);
+        }
+        
+        .user-btn.furkan {
+            background: linear-gradient(135deg, #A0002A, #C0002E, #800020);
+            box-shadow: 0 4px 15px rgba(160, 0, 42, 0.3);
+        }
+        
+        .user-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(128, 0, 32, 0.4);
+        }
+        
+        .user-btn:active {
+            transform: translateY(-1px) scale(0.98);
+            transition: all 0.1s;
+        }
+        
+        .user-btn.emaan:hover {
+            box-shadow: 0 8px 25px rgba(128, 0, 32, 0.5);
+        }
+        
+        .user-btn.furkan:hover {
+            box-shadow: 0 8px 25px rgba(160, 0, 42, 0.5);
+        }
+        
+        /* Floating particles animation */
+        .login-container::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: float 20s linear infinite;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: rotate(0deg) translate(0, 0);
+            }
+            100% {
+                transform: rotate(360deg) translate(0, 0);
+            }
+        }
+        
+        /* Pulse effect on container */
+        .login-container {
+            animation: slideInUp 0.8s ease-out, pulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 15px 35px rgba(128, 0, 32, 0.3);
+            }
+            50% {
+                box-shadow: 0 20px 40px rgba(128, 0, 32, 0.4);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo">💬</div>
+        <h1>Velvet Chat</h1>
+        <form method="POST" action="/login">
+            <div class="user-buttons">
+                <button type="submit" name="username" value="Emaan" class="user-btn emaan">
+                    Login as Emaan
+                </button>
+                <button type="submit" name="username" value="Furkan" class="user-btn furkan">
+                    Login as Furkan
+                </button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
